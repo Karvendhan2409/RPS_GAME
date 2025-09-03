@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rock Paper Scissors</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0bbff, #c1bfff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #4a0072;
+    }
+
+    .game-container {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      max-width: 400px;
+      width: 90%;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #6a1b9a;
+    }
+
+    .choices {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 30px;
+    }
+
+    .choice {
+      background: #b388eb;
+      color: #fff;
+      border: none;
+      padding: 15px;
+      font-size: 1.2em;
+      border-radius: 10px;
+      flex: 1;
+      margin: 0 5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .choice:hover {
+      background: #9c4dcc;
+      transform: scale(1.05);
+    }
+
+    .result {
+      font-size: 1.3em;
+      margin-bottom: 10px;
+      color: #4a0072;
+    }
+
+    .score {
+      font-size: 1em;
+      color: #6a1b9a;
+    }
+
+    @media (max-width: 500px) {
+      .choice {
+        padding: 12px;
+        font-size: 1em;
+      }
+
+      h1 {
+        font-size: 1.6em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="game-container">
+    <h1>Rock Paper Scissors ✊📄✂️</h1>
+    <div class="choices">
+      <button class="choice" onclick="play('rock')">✊ Rock</button>
+      <button class="choice" onclick="play('paper')">📄 Paper</button>
+      <button class="choice" onclick="play('scissors')">✂️ Scissors</button>
+    </div>
+    <div class="result" id="result">Make your move!</div>
+    <div class="score" id="score">You: 0 | Computer: 0</div>
+  </div>
+
+  <script>
+    let userScore = 0;
+    let computerScore = 0;
+
+    function play(userChoice) {
+      const choices = ['rock', 'paper', 'scissors'];
+      const computerChoice = choices[Math.floor(Math.random() * 3)];
+
+      let result = '';
+
+      if (userChoice === computerChoice) {
+        result = `It's a draw! You both chose ${userChoice}.`;
+      } else if (
+        (userChoice === 'rock' && computerChoice === 'scissors') ||
+        (userChoice === 'paper' && computerChoice === 'rock') ||
+        (userChoice === 'scissors' && computerChoice === 'paper')
+      ) {
+        userScore++;
+        result = `You win! ${userChoice} beats ${computerChoice}.`;
+      } else {
+        computerScore++;
+        result = `You lose! ${computerChoice} beats ${userChoice}.`;
+      }
+
+      document.getElementById('result').textContent = result;
+      document.getElementById('score').textContent = `You: ${userScore} | Computer: ${computerScore}`;
+    }
+  </script>
+</body>
+</html>
